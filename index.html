@@ -1,0 +1,74 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#F6EFE3"><title>حضور أنفال</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:12px;background:#F6EFE3;color:#573F37;font:500 18px/1.5 Tajawal,"Segoe UI",Tahoma,sans-serif}
+main{max-width:460px;margin:auto;padding:24px 20px;border:2px dashed #C1A24F;border-radius:28px;text-align:center}
+#logo{display:block;height:190px;margin:0 auto 10px}
+h1{margin:0;font:700 25px/1.5 "Aref Ruqaa",Tajawal,serif}
+#time{font-size:54px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+#date{margin:0 0 18px}
+form{text-align:start}
+#lang{display:block;width:auto;height:44px;margin:-10px 0 4px;margin-inline-start:auto;padding:0 16px;border:2px solid #C1A24F;border-radius:22px;background:none;color:#573F37;font-size:17px}
+label{display:block;margin-bottom:4px;font-weight:700}
+select,input{width:100%;height:54px;margin-bottom:14px;padding:0 14px;border:2px solid #C1A24F;border-radius:14px;background:#FFFBF3;color:#2A1D1A;font:inherit}
+input{text-align:center;font-size:24px;letter-spacing:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+button{height:72px;border:2px solid #573F37;border-radius:16px;font:700 23px Tajawal,Tahoma,sans-serif;cursor:pointer;background:#573F37;color:#F6EFE3}
+#out{background:#C1A24F;border-color:#C1A24F;color:#2A1D1A}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #2A1D1A;outline-offset:2px}
+#msg{margin-top:14px;padding:14px;border-radius:14px;text-align:center;font-weight:700;background:#EADFCB}
+#msg:empty{display:none}#msg.good{background:#573F37;color:#F6EFE3}#msg.bad{background:#F3D5CC;color:#7A1F10}
+</style></head><body><main>
+<button type="button" id="lang" lang="en">English</button>
+<svg id="logo" viewBox="0 0 850 1188" role="img" aria-label="شعار أنفال"><path fill="#573F37" d="m520 851l-6 2-9 6-5 7-4 8 2 35 0 28 2 13 0 34 6 54 2 0 4-20 5-60zm-82-252l-4 4-2 5 0 7 3 7 6 4 9 0 6-2 2-3 2-5 0-8-2-5-4-3-4-2zm-82-7l-4 8 0 8 3 6 9 4 12-2 2-3 2-7-2-11-2-3-8-2-7 0zm141-70l-1 2 0 34-2 4 2 60 0 230 4 0 20-14 0-257 2-2-2-17 0-34-6-4zm-195-341l-4 11-5 12-23 30 0 746 2 2 4 3 184 0 4-1 2-4 0-307 1-12-2-5-5-2-22 0-4 4 0 286-2 4-4 4-15 0-3-2-2-5 0-265-4-11-4-5-8-4-14-4-20 1-12 4-11 9-5 12-1 6 0 254-1 7-7 3-13 0-4-4 0-767zm64 504l6 1 2 3 2 5 0 256-4 4-8-2-2-4 0-257 1-4zm-120-507l-2 0-5 18-5 13-18 23-3 14 1 746-2 9-2 7-8 6-8 0-5-3-5-6-1-7-1-370 2-10 6-13-18 1-12 4-7 8-3 11 0 175 0 200 4 16 9 14 13 7 20 5 18-2 18-10 8-8 3-8 3-18zm259-19l-6 5-5 12-4 20-1 26-1 6 1 73 7 33-1 178 25 4 0-184 6-17 2-67-5-5-6-1 0 60-3 6-3 2-7 0-4-6-1-30 1-36-1-43 3-7 8-1 4 1 2 4 0 38 6 4 3 0 3-2 0-14-4-32-4-18-6-8-2-1z"/><path fill="#C1A24F" d="m558 1126l0 4 1 1 51 0 1-1 0-5-1-1-38-1-12 1zm-74 0l2 5 50 0 2-3 0-4-2-1-49 0zm-74-1l0 4 2 2 50 0 2-2-1-4-3-2-48 0zm-74 1l0 3 2 2 50 0 2-3 0-3-4-2-45 0zm-74-2l0 6 2 1 49 0 3-2 0-5-2-1-50 0zm-74 0l0 4 12 3 41 0 1-1-1-5-3-2-16 1-32-2zm497-6l-1-3-5-1-20 6-25 3-2 1 0 4 2 3 10 0 18-3 21-6 2-1zm-564-24l-1 4 16 12 26 12 5 0 1-2 0-4-25-12-18-10zm625-17l-2-1-4 0-16 16-22 13 2 5 1 1 6-1 15-10 17-15 3-5zm-672-39l-2 2 0 3 8 14 20 24 2 3 3 0 1-2 0-6-12-14-16-24zm708-26l-5 2-7 18-14 25 0 3 3 2 4-2 15-26 6-14 0-6zm-724-46l-2 2 2 35 4 15 2 1 4 0 2-3-6-28-1-18-2-4zm730-26l-3 0-2 3 1 32-2 16 3 3 4-2 2-12-1-39zm-730-48l-3 3 0 47 2 4 4 0 3-2-1-48-1-4zm728-26l-2 4-2 46 2 2 4 2 2-3 0-49zm-724-48l-5 2-3 10 1 39 2 3 4 0 1-2 2-42-1-8zm517-10l-3 2 0 4 4 14-1 2-24 2-35 6-24 17-10 19 0 34 6 20 2 4 3 2 1-25-4-1-2-8 0-16 7-18 9-10 19-10 17-6 26-1 12 3 6 7 14 63 6 52 1 30-4 3-11 0-16-3-15-4-25-14-19-18-2 0-1 12 4 0 22 18 27 12 26 5 25-1 12-4 12-6 6-6 0-9-6-9-5-2-1 4 5 9-1 5-4 4-13 6-5 0-4-4 0-34-6-48-10-50-6-14 4-4 4-2 44 12 4-1 2-5-34-10-22-2-4-2-4-5-6-19zm207-16l-2 2-1 48 2 4 3 0 2-2 0-50-1-2zm-728-47l-3 3 1 8-2 10 1 30 2 2 4 1 2-3 0-48-1-3zm728-27l-3 4 1 48 1 2 4 0 1-2 0-50-2-2zm-728-47l-2 3-2 12 0 35 2 3 5 0 3-2 0-8-1-10 0-32-1-1zm728-27l-2 2-1 48 2 4 5 0 0-2 0-50-2-2zm-728-46l-2 1-2 5 0 36 3 10 5 2 1-2 1-46-1-5zm728-28l-3 2 1 51 4 1 2-2 0-51zm-728-46l-2 5-2 13 1 33 3 3 3 0 2-4 0-48-1-2zm650-4l-15 1-15 5-18 8-21 13-19 17-13 16-9 4-26-1-50-9 0 5 17 5 24 5 29 3 2 1 2 5-12 22 0 4 5 1 3-2 5-13 5-10 6-4 2 0 4 4 10 19 9 27 1 8-1 10-7 12-20 20-4 9-2 8 1 15 3 12 16 33-2 4-5-1-5 1 0 6 2 1 8 2 8 2 5 0 3-2 0-5-22-43-5-18 1-10 2-6 25-26 3-8 2-8 0-14-2-10-6-18-10-22-1-5 2-1 19-2 19-4 22-8 21-12 14-13 6-11 0-12-5-6zm9 14l-1 8-5 9-11 10-21 11-19 8-14 2-28 3-2-2 2-5 20-20 12-10 18-11 18-7 13-2 11 0zm-259 0l1 7 4 6 13 13 16 8 2 0 0-6-16-8-6-5-6-11 0-8 8-6 16-3 4 3 3-2 15 1 8 5 6-2 32 15 13 9 8 8 4-1-1-6-18-15-19-10-27-10-27-3-19 4-10 6zm328-38l-2 2-1 9 0 29 1 13 1 1 3 0 2-2 0-50-1-2zm-728-47l-3 5-1 38 2 10 6 2 2-3 0-9-1-12 0-29-1-2zm728-27l-2 2 0 51 4 2 2-3 0-50zm-728-46l-3 4 1 46 2 3 3 0 2-3 1-48-2-2zm728-27l-2 2-1 42 1 8 5 1 2-4-1-48zm-728-47l-3 2 0 45 1 5 4 2 3-3 1-47-2-4zm442-1l0 4 4 4 7 1 3-4 0-2zm286-27l-3 4 1 40 0 10 5 0 1-2 1-50zm-286-44l1 6 10 2 5 4 9 2 3 4 6-1 12 6 22 15 24 24 3 0 3-2 0-3-10-13-35-26-21-10-4-4-4 1-7-5zm-32 0l-10 5-9 8-2 5 1 16 5 11 13 14 10 7 10 4 2 0 0-6-9-4-9-6-11-12-5-11 0-11 2-4 6-4 12-6 13 0-1-6-10-2zm-410-2l-3 3 0 47 2 4 4 0 1-1 2-11-1-40-1-2zm725-26l1 42 0 10 5 0 1-1 0-50-2-3zm-713-36l-4 0-2 2-3 8-5 33 2 10 4 0 2-3 1-20 7-28zm541-14l-3 2 0 2 8 11 12 20 6 15 6 24 4 18 0 15-2 11-4 10-7 9-9 9-7 4-16 8-18 3-23 1-32-6 0 7 13 3 23 3 20-1 24-5 6 4 6 9 9 22 2 8 1 13-5 17-15 26-2 14 6 12 12 20 6 14 4 16-2 9-6 5-5 0-6-3-13-13-8-16-2-11-1-20 4-23 7-15 0-3-2-2-2 0-3 2-8 22-3 16 0 18 6 24 8 15 12 11 10 5 8 0 7-3 5-6 0-19-4-15-22-38 0-8 1-5 12-21 5-12 2-11 0-13-5-20-13-24 0-4 4-5 16-13 6-10 6-22 0-24-6-26-10-28-14-25-6-7zm149-20l-2 1 0 3 10 18 10 26 4 1 3-3 0-3-7-21-14-22zm-651-28l-5 0-16 18-12 19-1 4 3 3 4-1 8-15 20-24zm597-20l2 4 16 10 19 18 6 0 1-3-20-19-18-14-2 0zm-532-14l-3-4-5 0-37 18-4 4-1 4 2 2 4 0 16-10 27-11zm462-8l1 4 3 1 26 3 18 6 3 0 2-2 0-3-3-3-18-5-24-4-4 0zm-74-1l2 5 52-1 0-4-2-2-50 0zm-148-1l1 5 3 1 43 0 8-2 0-4-1-1-52 0zm-222 2l2 6 20-2 24 0 8-2 0-4-2-1-49 1zm296-1l0 4 2 1 32 0 16 1 4-4-2-3-4-2-45 1zm-94 4l0-5-4-2-49 1-1 1 0 4 6 2zm-128-5l1 4 4 2 42 0 7-2 0-4-1-1-51-1z"/></svg>
+<h1 id="shop">الحضور والانصراف</h1><div id="time">&nbsp;</div><p id="date">&nbsp;</p>
+<form id="f"><label for="name" id="lname">اسمك</label><select id="name"><option value="">جاري التحميل</option></select>
+<label for="pin" id="lpin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+<div class="two"><button type="button" id="in" disabled>حضور</button><button type="button" id="out" disabled>انصراف</button></div>
+<div id="msg" role="status"></div></form></main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwi4ypeAphyOhQmoZ7ZHP9x7wnPnDIx6sVvGr5IYqzfCxt2E9BJuKin8DRHFhjrx9CY/exec';
+function call(fn,args,ok,bad){
+ var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);
+ fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify({fn:fn,args:args})})
+ .then(function(r){return r.json()}).then(function(r){clearTimeout(t);if(r.error)throw r.error;ok(r)}).catch(function(){clearTimeout(t);bad()})}
+function $(i){return document.getElementById(i)}
+var info={tz:'Asia/Bahrain'},first=/[?&]lang=en/.test(location.search)?'en':'',lang='ar',T={
+ar:{other:'English',title:'الحضور والانصراف',lname:'اسمك',lpin:'الرقم السري',in:'حضور',out:'انصراف',load:'جاري التحميل',pick:'اختر اسمك',noname:'اختر اسمك أول',nopin:'اكتب الرقم السري',wait:'جاري التسجيل',net:'ما وصل الرد. تأكد من النت وحاول مرة ثانية',list:'ما فتحت القائمة. حدّث الصفحة',nogeo:'جوالك ما يدعم تحديد الموقع',geo:'اسمح للصفحة بمعرفة موقعك وحاول مرة ثانية'},
+en:{other:'العربية',title:'Attendance',lname:'Your name',lpin:'PIN',in:'Check in',out:'Check out',load:'Loading',pick:'Choose your name',noname:'Choose your name first',nopin:'Enter your PIN',wait:'Saving',net:'No response. Check your internet and try again',list:'Could not load the names. Refresh the page',nogeo:'Your phone does not support location',geo:'Allow location access and try again'}};
+function setLang(l){lang=l;var t=T[l],h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
+ ['lname','lpin','in','out'].forEach(function(i){$(i).textContent=t[i]});
+ $('lang').textContent=t.other;$('lang').lang=l==='en'?'ar':'en';$('logo').setAttribute('aria-label',l==='en'?'Anfal logo':'شعار أنفال');
+ $('shop').textContent=info.names?(l==='en'&&info.shopEn||info.shop):t.title;
+ $('name').options[0].textContent=info.names?t.pick:t.load;say('');tick()}
+function tick(){var d=new Date();
+ $('time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:info.tz});
+ $('date').textContent=d.toLocaleDateString(lang==='en'?'en-GB':'ar-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long',timeZone:info.tz});}
+setInterval(tick,5000);
+function say(m,c){$('msg').textContent=m;$('msg').className=c||''}
+function busy(b){$('in').disabled=$('out').disabled=b}
+function fail(){busy(false);say(T[lang].net,'bad')}
+var keep='';try{keep=localStorage.getItem('lang')}catch(e){}
+setLang(T[keep]?keep:first||'ar');
+$('lang').onclick=function(){setLang(lang==='en'?'ar':'en');try{localStorage.setItem('lang',lang)}catch(e){}};
+call('getInfo',[],function(r){
+ info=r;var s=$('name');s.textContent='';
+ [''].concat(r.names).forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});
+ try{var k=localStorage.getItem('emp');if(r.names.indexOf(k)>=0)s.value=k}catch(e){}
+ setLang(lang);busy(false)},function(){say(T[lang].list,'bad')});
+function go(type){
+ var n=$('name').value,p=$('pin').value;
+ if(!n)return say(T[lang].noname,'bad');if(!p)return say(T[lang].nopin,'bad');
+ busy(true);say(T[lang].wait);
+ function send(pos){call('punch',[n,p,type,pos,lang],function(r){
+  busy(false);say(r.msg,r.ok?'good':'bad');$('pin').value='';
+  if(r.ok)try{localStorage.setItem('emp',n)}catch(e){}},fail)}
+ if(!info.needGeo)return send(null);
+ if(!navigator.geolocation){busy(false);return say(T[lang].nogeo,'bad')}
+ navigator.geolocation.getCurrentPosition(function(g){send({lat:g.coords.latitude,lng:g.coords.longitude})},
+  function(){busy(false);say(T[lang].geo,'bad')},{enableHighAccuracy:true,timeout:15000})}
+$('in').onclick=function(){go('in')};$('out').onclick=function(){go('out')};
+$('f').onsubmit=function(e){e.preventDefault()};
+</script></body></html>
