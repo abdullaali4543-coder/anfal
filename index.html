@@ -17,6 +17,22 @@ input{text-align:center;font-size:24px;letter-spacing:8px}
 button{height:72px;border:2px solid #573F37;border-radius:16px;font:700 23px Tajawal,Tahoma,sans-serif;cursor:pointer;background:#573F37;color:#F6EFE3}
 #out{background:#C1A24F;border-color:#C1A24F;color:#2A1D1A}
 button:disabled{opacity:.45}
+#my,#back{width:100%;height:54px;margin-top:12px;background:none;color:#573F37;border-color:#C1A24F;font-size:19px}
+[hidden]{display:none!important}
+#rec h2{margin:14px 0 0;font-size:20px}
+#mon{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;font-weight:700}
+#mon button{width:52px;height:46px;background:none;color:#573F37;border-color:#C1A24F}
+#stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stat div{padding:10px;border-radius:14px;background:#EADFCB;font-size:16px;line-height:1.3}
+#stat b{display:block;font-size:27px}
+#stat .red{background:#f8c9c4;color:#a11212}
+#days{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px;line-height:1.35}
+#days th{padding:8px 4px;background:#573F37;color:#F6EFE3}
+#days td{padding:9px 4px;border-bottom:1px solid #d9c79a}
+#days .red{background:#f8c9c4;color:#a11212;font-weight:700}
+#stat div:last-child:nth-child(odd){grid-column:1/-1}
+#days span{white-space:nowrap}
+#days small{display:block;font-size:13px;font-weight:700}
 :focus-visible{outline:3px solid #2A1D1A;outline-offset:2px}
 #msg{margin-top:14px;padding:14px;border-radius:14px;text-align:center;font-weight:700;background:#EADFCB}
 #msg:empty{display:none}#msg.good{background:#573F37;color:#F6EFE3}#msg.bad{background:#F3D5CC;color:#7A1F10}
@@ -27,7 +43,10 @@ button:disabled{opacity:.45}
 <form id="f"><label for="name" id="lname">اسمك</label><select id="name"><option value="">جاري التحميل</option></select>
 <label for="pin" id="lpin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
 <div class="two"><button type="button" id="in" disabled>حضور</button><button type="button" id="out" disabled>انصراف</button></div>
-<div id="msg" role="status"></div></form></main>
+<button type="button" id="my" disabled>سجل حضوري</button>
+<div id="msg" role="status"></div></form>
+<section id="rec" hidden><h2 id="who"></h2><div id="mon"><button type="button" id="prev">&lsaquo;</button><span id="mname"></span><button type="button" id="next">&rsaquo;</button></div>
+<div id="stat"></div><table id="days"></table><button type="button" id="back">رجوع</button></section></main>
 <script>
 var API='https://script.google.com/macros/s/AKfycbwi4ypeAphyOhQmoZ7ZHP9x7wnPnDIx6sVvGr5IYqzfCxt2E9BJuKin8DRHFhjrx9CY/exec';
 function call(fn,args,ok,bad){
@@ -36,19 +55,39 @@ function call(fn,args,ok,bad){
  .then(function(r){return r.json()}).then(function(r){clearTimeout(t);if(r.error)throw r.error;ok(r)}).catch(function(){clearTimeout(t);bad()})}
 function $(i){return document.getElementById(i)}
 var info={tz:'Asia/Bahrain'},first=/[?&]lang=en/.test(location.search)?'en':'',lang='ar',T={
-ar:{other:'English',title:'الحضور والانصراف',lname:'اسمك',lpin:'الرقم السري',in:'حضور',out:'انصراف',load:'جاري التحميل',pick:'اختر اسمك',noname:'اختر اسمك أول',nopin:'اكتب الرقم السري',wait:'جاري التسجيل',net:'ما وصل الرد. تأكد من النت وحاول مرة ثانية',list:'ما فتحت القائمة. حدّث الصفحة',nogeo:'جوالك ما يدعم تحديد الموقع',geo:'اسمح للصفحة بمعرفة موقعك وحاول مرة ثانية'},
-en:{other:'العربية',title:'Attendance',lname:'Your name',lpin:'PIN',in:'Check in',out:'Check out',load:'Loading',pick:'Choose your name',noname:'Choose your name first',nopin:'Enter your PIN',wait:'Saving',net:'No response. Check your internet and try again',list:'Could not load the names. Refresh the page',nogeo:'Your phone does not support location',geo:'Allow location access and try again'}};
+ar:{other:'English',title:'الحضور والانصراف',lname:'اسمك',lpin:'الرقم السري',in:'حضور',out:'انصراف',load:'جاري التحميل',pick:'اختر اسمك',noname:'اختر اسمك أول',nopin:'اكتب الرقم السري',wait:'جاري التسجيل',net:'ما وصل الرد. تأكد من النت وحاول مرة ثانية',list:'ما فتحت القائمة. حدّث الصفحة',nogeo:'جوالك ما يدعم تحديد الموقع',geo:'اسمح للصفحة بمعرفة موقعك وحاول مرة ثانية',my:'سجل حضوري',back:'رجوع',getting:'جاري فتح سجلك',prev:'الشهر السابق',next:'الشهر التالي',s:['أيام الحضور','أيام الغياب','غياب فترة وحدة','مجموع التأخير','ساعات العمل'],day:'اليوم',per:['الصباحية','المسائية','الثالثة'],h:'س',m:'د',late:'تأخير',none:'ما فيه سجلات في هذا الشهر',absent:'غائب',off:'راحة',leave:'إجازة',through:'متواصل'},
+en:{other:'العربية',title:'Attendance',lname:'Your name',lpin:'PIN',in:'Check in',out:'Check out',load:'Loading',pick:'Choose your name',noname:'Choose your name first',nopin:'Enter your PIN',wait:'Saving',net:'No response. Check your internet and try again',list:'Could not load the names. Refresh the page',nogeo:'Your phone does not support location',geo:'Allow location access and try again',my:'My attendance',back:'Back',getting:'Opening your record',prev:'Previous month',next:'Next month',s:['Days present','Days absent','One shift absent','Total late','Hours worked'],day:'Day',per:['Morning','Evening','Third'],h:'h',m:'m',late:'late',none:'No records this month',absent:'Absent',off:'Day off',leave:'Leave',through:'Worked through'}};
 function setLang(l){lang=l;var t=T[l],h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
- ['lname','lpin','in','out'].forEach(function(i){$(i).textContent=t[i]});
+ ['lname','lpin','in','out','my','back'].forEach(function(i){$(i).textContent=t[i]});
  $('lang').textContent=t.other;$('lang').lang=l==='en'?'ar':'en';$('logo').setAttribute('aria-label',l==='en'?'Anfal logo':'شعار أنفال');
  $('shop').textContent=info.names?(l==='en'&&info.shopEn||info.shop):t.title;
- $('name').options[0].textContent=info.names?t.pick:t.load;say('');tick()}
+ $('name').options[0].textContent=info.names?t.pick:t.load;$('prev').setAttribute('aria-label',t.prev);$('next').setAttribute('aria-label',t.next);
+ say('');tick();if(me)draw()}
 function tick(){var d=new Date();
  $('time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:info.tz});
  $('date').textContent=d.toLocaleDateString(lang==='en'?'en-GB':'ar-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long',timeZone:info.tz});}
 setInterval(tick,5000);
 function say(m,c){$('msg').textContent=m;$('msg').className=c||''}
-function busy(b){$('in').disabled=$('out').disabled=b}
+function busy(b){$('in').disabled=$('out').disabled=$('my').disabled=b}
+var me=null,key='',idle;
+function dur(x){var h=Math.floor(x/60),m=Math.round(x%60),t=T[lang];return(h?h+' '+t.h+' ':'')+(m||!h?m+' '+t.m:'')}
+function el(tag,txt,cls,to){var e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;to.appendChild(e);return e}
+function loc(d,o){o.timeZone='UTC';return new Date(d+'T00:00:00Z').toLocaleDateString(lang==='en'?'en-GB':'ar-u-nu-latn-ca-gregory',o)}
+function draw(){var t=T[lang],r=me;$('who').textContent=r.name;$('mname').textContent=loc(r.month+'-01',{month:'long',year:'numeric'});$('next').disabled=r.last;
+ $('stat').textContent='';[r.days,r.full,r.part,dur(r.late),dur(r.hours*60)].forEach(function(v,i){if(i===2&&r.periods<2)return;var d=el('div','',(i===1||i===2)&&v?'red':'',$('stat'));el('b',v,'',d);d.appendChild(document.createTextNode(t.s[i]))});
+ var tb=$('days');tb.textContent='';if(!r.list.length){el('td',t.none,'',el('tr','','',tb));return}
+ var h=el('tr','','',tb);el('th',t.day,'',h);r.list[0].p.forEach(function(_,i){el('th',r.periods>1?t.per[i]:t.in,'',h)});
+ r.list.forEach(function(x){var tr=el('tr','','',tb);el('td',loc(x.d,{weekday:'short'})+' '+(+x.d.slice(8)),'',tr);
+  x.p.forEach(function(c){var d=el('td',c.a?'':t[c.s]||'–',c.s==='absent'?'red':'',tr);if(c.a){var s=el('span',c.a+' – '+(c.b||'?'),'',d);s.dir='ltr';if(c.late)el('small',t.late+' '+dur(c.late),'',d)}})})}
+function shut(){me=null;key='';clearTimeout(idle);$('rec').hidden=true;$('f').hidden=false;$('pin').value='';say('')}
+function open(month){
+ var n=me?me.name:$('name').value;if(!me)key=$('pin').value;
+ if(!n)return say(T[lang].noname,'bad');if(!key)return say(T[lang].nopin,'bad');
+ busy(true);$('prev').disabled=$('next').disabled=true;if(!me)say(T[lang].getting);
+ call('mine',[n,key,month,lang],function(r){
+  busy(false);$('prev').disabled=false;if(!r.ok){shut();return say(r.msg,'bad')}
+  say('');me=r;$('pin').value='';$('f').hidden=true;$('rec').hidden=false;draw();clearTimeout(idle);idle=setTimeout(shut,180000)},function(){$('prev').disabled=false;if(me){$('next').disabled=me.last;busy(false)}else fail()})}
+function step(k){var a=me.month.split('-'),d=new Date(Date.UTC(+a[0],a[1]-1+k,1));open(d.toISOString().slice(0,7))}
 function fail(){busy(false);say(T[lang].net,'bad')}
 var keep='';try{keep=localStorage.getItem('lang')}catch(e){}
 setLang(T[keep]?keep:first||'ar');
@@ -70,5 +109,6 @@ function go(type){
  navigator.geolocation.getCurrentPosition(function(g){send({lat:g.coords.latitude,lng:g.coords.longitude})},
   function(){busy(false);say(T[lang].geo,'bad')},{enableHighAccuracy:true,timeout:15000})}
 $('in').onclick=function(){go('in')};$('out').onclick=function(){go('out')};
+$('my').onclick=function(){open('')};$('back').onclick=shut;$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
 $('f').onsubmit=function(e){e.preventDefault()};
 </script></body></html>
